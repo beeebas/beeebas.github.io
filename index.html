@@ -81,6 +81,8 @@ h2{font:500 clamp(2rem,4vw,3rem)/1.08 var(--display);letter-spacing:-.03em}
 .stack{display:flex;gap:6px;flex-wrap:wrap}
 .stack span{font-size:.8rem;color:#C9CFD6;background:#1C2026;padding:4px 10px;border-radius:8px}
 .card.hide{display:none}
+.grid>.card:first-child{grid-column:1/-1}.grid>.card:first-child .shot{aspect-ratio:941/330}
+@media (max-width:900px){.grid>.card:first-child .shot{aspect-ratio:941/395}}
 .more{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:22px;overflow:hidden}
 .more div{background:var(--void);padding:26px 28px}
 .more h3{font:500 1.08rem var(--display);margin-bottom:6px}
@@ -93,6 +95,12 @@ h2{font:500 clamp(2rem,4vw,3rem)/1.08 var(--display);letter-spacing:-.03em}
 .contact p{color:var(--soft);max-width:48ch;margin:0 auto 34px}
 .contact .cta{justify-content:center;position:relative}
 .wa{position:fixed;right:22px;bottom:22px;z-index:20;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.35);transition:transform .2s}.wa:hover{transform:scale(1.08)}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dcard{position:relative;overflow:hidden;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(160deg,var(--a),#0F1216 70%);transition:transform .4s}
+.dcard::before{content:"";position:absolute;width:220px;height:220px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(closest-side,var(--b),transparent);opacity:.55;transition:transform .8s}
+.dcard:hover{transform:translateY(-6px)}.dcard:hover::before{transform:scale(1.25)}
+.dcard span{position:relative;font-size:.8rem;color:var(--b);margin-bottom:8px}.dcard h3{position:relative;font:500 1.3rem var(--display);margin-bottom:6px}.dcard p{position:relative;color:var(--soft);font-size:.95rem}
+@media (max-width:900px){.dgrid{grid-template-columns:1fr 1fr}}@media (max-width:600px){.dgrid{grid-template-columns:1fr}}
 .offer{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:clamp(30px,5vw,56px);border-radius:28px;border:1px solid rgba(163,230,53,.35);background:linear-gradient(120deg,rgba(163,230,53,.10),rgba(21,24,29,.6))}
 .offer h2{margin:14px 0 10px}.offer p{color:var(--soft);max-width:58ch}
 #offer,#industries{padding-top:40px;padding-bottom:40px}
@@ -116,7 +124,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <body>
 <header id="top"><div class="wrap">
 <a class="logo" href="#top">Bibas Baj<span>.</span></a>
-<nav><a href="#services">Services</a><a href="#work">Projects</a><a href="#ai">AI</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<nav><a href="#services">Services</a><a href="#work">Projects</a><a href="#design">Design</a><a href="#ai">AI</a><a href="#process">Process</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
 <a class="btn w" href="#contact" style="height:42px;padding:0 18px">Get a free quote</a>
 </div></header>
 
@@ -127,7 +135,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <p class="lead r">I'm Bibas Baj, a computer engineer from Nepal. I build websites, web apps, AI agents, Python automation and blockchain apps, then get them found on Google and in AI answers. Projects delivered for companies in Canada, the US, India, the UAE and Nepal.</p>
 <div class="cta r"><a class="btn w" href="#work">See my work</a><a class="btn o" href="https://wa.me/9779829311182" target="_blank" rel="noopener">WhatsApp +977 982-9311182</a><a class="btn o" href="mailto:bibas.baj@gmail.com">bibas.baj@gmail.com</a></div>
 <div class="facts r">
-<div><b>9</b><span>Live sites and apps</span></div>
+<div><b>13+</b><span>Live sites and apps</span></div>
 <div><b>5</b><span>Countries served</span></div>
 <div><b>3</b><span>SaaS platforms launched</span></div>
 <div><b>B.E.</b><span>Computer engineering</span></div>
@@ -159,12 +167,40 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <a class="card r" data-k="saas" href="https://xaritoo.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/xaritoo.webp" alt="Xaritoo home page" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · SaaS platform</span><span class="arrow">→</span></div><h3>Xaritoo</h3><p>A super app for Nepal. Shopping, food, groceries and parcel delivery in one place, with vendor, rider and admin panels. Live in 10 cities.</p><div class="stack"><span>TypeScript</span><span>Multi-vendor</span><span>eSewa and Khalti</span><span>Coolify</span></div></div></a>
 <a class="card r" data-k="saas" href="https://trixelpro.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/trixelpro.webp" alt="Trixel Pro home page" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · SaaS platform</span><span class="arrow">→</span></div><h3>Trixel Pro</h3><p>Software for salon product dealers. Daily sales, salon credit, staff targets and incentives in one app.</p><div class="stack"><span>React</span><span>TypeScript</span><span>SaaS</span></div></div></a>
 <a class="card r" data-k="saas" href="https://generateinvoice.store/" target="_blank" rel="noopener"><div class="shot"><img src="img/generateinvoice.webp" alt="GenerateInvoice home page" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · SaaS platform</span><span class="arrow">→</span></div><h3>GenerateInvoice</h3><p>A free invoice maker for any business. PDF invoices, clients, taxes, 30+ currencies and payment tracking, no card needed.</p><div class="stack"><span>Web app</span><span>PDF</span><span>SEO</span></div></div></a>
+<a class="card r" data-k="shop" href="https://dmariyo.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/dmariyo.webp" alt="Dmariyo hair care store" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · E-commerce</span><span class="arrow">→</span></div><h3>Dmariyo</h3><p>US hair care store with a build-your-own bundle, US warehouse delivery in 5 to 7 days, PayPal, Apple Pay and Shop Pay checkout.</p><div class="stack"><span>E-commerce</span><span>US market</span><span>Bundles</span><span>Conversion design</span></div></div></a>
+<a class="card r" data-k="shop" href="https://karisva.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/karisva.webp" alt="Karisva beauty store" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · E-commerce</span><span class="arrow">→</span></div><h3>Karisva</h3><p>Multi-brand beauty store for hair, skin and colour, with USD and INR pricing, rewards and brand collections.</p><div class="stack"><span>Multi-brand</span><span>Multi-currency</span><span>Rewards</span><span>Luxury UI</span></div></div></a>
+<a class="card r" data-k="shop" href="https://tophimal.in/" target="_blank" rel="noopener"><div class="shot"><img src="img/tophimal.webp" alt="Tophimal Professional India store" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · E-commerce</span><span class="arrow">→</span></div><h3>Tophimal Professional</h3><p>Herbal hair care store for India with a solution finder, hair botox range, WhatsApp ordering and free delivery rules.</p><div class="stack"><span>WooCommerce</span><span>India</span><span>SEO</span><span>WhatsApp</span></div></div></a>
+<a class="card r" data-k="web" href="https://sourcingnepal.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/sourcingnepal.webp" alt="Sourcing Nepal home page" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · Business website</span><span class="arrow">→</span></div><h3>Sourcing Nepal</h3><p>Export and sourcing company connecting global buyers with Nepali products, with vendor enrolment, quote forms and an SEO blog.</p><div class="stack"><span>WordPress</span><span>B2B export</span><span>Vendor portal</span><span>Content SEO</span></div></div></a>
 <a class="card r" data-k="web" href="https://tacktrip.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/tacktrip.webp" alt="TackTrip home page" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · Business website</span><span class="arrow">→</span></div><h3>TackTrip</h3><p>Treks and tours across Nepal and India, with traveller accounts and a partner portal for local guides and agencies.</p><div class="stack"><span>WordPress</span><span>Stripe</span><span>Partner portal</span></div></div></a>
 <a class="card r" data-k="web" href="https://kamanafreight.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/kamana.webp" alt="Kamana Freight home page" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · Business website</span><span class="arrow">→</span></div><h3>Kamana Freight</h3><p>Full rebuild and SEO plan for a Kathmandu freight forwarder working since 2002. A page for every service and country.</p><div class="stack"><span>WordPress</span><span>SEO</span><span>Schema</span></div></div></a>
 <a class="card r" data-k="web" href="https://scrapdog.ca/" target="_blank" rel="noopener"><div class="shot"><img src="img/scrapdog.webp" alt="ScrapDog home page" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · Business website</span><span class="arrow">→</span></div><h3>ScrapDog</h3><p>Junk removal company in Ontario. Booking, pricing and local pages for 15 towns from Halton to Niagara.</p><div class="stack"><span>WordPress</span><span>Elementor</span><span>Local SEO</span></div></div></a>
 <a class="card r" data-k="shop" href="https://sporty-mediumblue-hedgehog-89.hostingersite.com/" target="_blank" rel="noopener"><div class="shot"><img src="img/ebike.webp" alt="E-bike shop home page" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · E-commerce</span><span class="arrow">→</span></div><h3>E-Bike Canada</h3><p>Buy or rent e-bikes in Toronto, Niagara and Vancouver. 3D scroll hero, 360° view, live booking, range simulator and owner dashboard.</p><div class="stack"><span>WooCommerce</span><span>Custom plugin</span><span>GSAP</span><span>Blender</span></div></div></a>
 <a class="card r" data-k="shop" href="https://karvannall.in/" target="_blank" rel="noopener"><div class="shot"><img src="img/karvannall.webp" alt="Karvannall Professional India store" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · E-commerce</span><span class="arrow">→</span></div><h3>Karvannall Professional</h3><p>Hair care store for India with Stripe checkout, plus a wholesale portal for salons with trade pricing and order by the case.</p><div class="stack"><span>WooCommerce</span><span>Stripe</span><span>Wholesale portal</span></div></div></a>
 <a class="card r" data-k="web" href="https://chharitosewa.com/worldwide/" target="_blank" rel="noopener"><div class="shot"><img src="img/chharitosewa.webp" alt="Chharito Sewa services page" loading="lazy" width="941" height="395"></div><div class="body"><div class="meta"><span class="tag p">✓ Project done · Business website</span><span class="arrow">→</span></div><h3>Chharito Sewa</h3><p>Digital agency site for SEO, web development and AI agents, built to win clients in the US, Canada and worldwide.</p><div class="stack"><span>WordPress</span><span>SEO</span><span>Free tools</span></div></div></a>
+</div>
+</div></section>
+
+<section id="design"><div class="wrap">
+<div class="head r"><h2>Design work</h2><p>Brands, interfaces and print pieces that look premium and make people buy.</p></div>
+<div class="dgrid">
+<div class="dcard r" style="--a:#3B2A1F;--b:#C9A27A"><span>UI and UX</span><h3>Luxury store interfaces</h3><p>Dark and editorial layouts for Karisva, Dmariyo and the e-bike shop, with 3D product renders and scroll animation.</p></div>
+<div class="dcard r" style="--a:#1A2A4A;--b:#5B8DEF"><span>Brand identity</span><h3>Logos and brand kits</h3><p>Logos, colour systems and type for service companies, SaaS products and cosmetic brands.</p></div>
+<div class="dcard r" style="--a:#3A1838;--b:#D46AB8"><span>Social media</span><h3>Posts, reels and ad creatives</h3><p>Content plans and post designs for Karvannall, Tophimal and Trixel Pro across Facebook, Instagram and TikTok.</p></div>
+<div class="dcard r" style="--a:#173A2C;--b:#7BC47F"><span>Packaging and product</span><h3>Product pages and labels</h3><p>Product photography direction, bundle visuals and label layouts for hair and skin care ranges.</p></div>
+<div class="dcard r" style="--a:#3A2A10;--b:#E3B341"><span>Print</span><h3>Menus, flyers and brochures</h3><p>Printable menu for a Nepalese restaurant in Melbourne, plus flyers and company profiles.</p></div>
+<div class="dcard r" style="--a:#202630;--b:#A3E635"><span>Documents</span><h3>Proposals and pitch decks</h3><p>Business proposals, SEO reports and requirement documents that help clients win deals and funding.</p></div>
+</div>
+</div></section>
+
+<section id="seo"><div class="wrap">
+<div class="head r"><h2>SEO and growth work</h2><p>Audits, strategies and content plans that move companies up Google and into AI answers.</p></div>
+<div class="more r">
+<div><h3>preownedpro.ca</h3><p>Full SEO audit for a Canadian business, with technical fixes, competitor gaps and a keyword plan.</p></div>
+<div><h3>laundryhub.com.np</h3><p>SEO audit for a Kathmandu laundry service, covering local ranking, speed and content gaps.</p></div>
+<div><h3>Kamana Freight</h3><p>28-page master plan with personas, competitors, keywords in English and Nepali, page map and a 90-day plan.</p></div>
+<div><h3>Hollywood Beauty, Dallas</h3><p>Monthly SEO programme proposal for an eyebrow threading salon across Dallas and Fort Worth.</p></div>
+<div><h3>karvannall.com</h3><p>SEO, GEO and AEO audit with a US keyword strategy and AI search action plan.</p></div>
+<div><h3>B2B outreach</h3><p>Lead lists and email campaigns reaching salons and distributors in every Indian state.</p></div>
 </div>
 </div></section>
 
@@ -198,7 +234,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section id="industries"><div class="wrap">
 <div class="head r"><h2>Industries I build for</h2><p>I've shipped projects in these fields, so I already know what your customers look for.</p></div>
-<div class="tools r"><span>E-commerce and retail</span><span>Beauty and hair care</span><span>Salons and dealers</span><span>Travel and trekking</span><span>Freight and logistics</span><span>Rentals and bookings</span><span>Junk removal and home services</span><span>Food and delivery</span><span>Fuel stations</span><span>Pharmacy and clinics</span><span>Agencies and consultants</span><span>Restaurants</span><span>Wholesale and distribution</span><span>Startups and SaaS</span></div>
+<div class="tools r"><span>E-commerce and retail</span><span>Export and sourcing</span><span>Cosmetics manufacturing</span><span>Beauty and hair care</span><span>Salons and dealers</span><span>Travel and trekking</span><span>Freight and logistics</span><span>Rentals and bookings</span><span>Junk removal and home services</span><span>Food and delivery</span><span>Fuel stations</span><span>Pharmacy and clinics</span><span>Agencies and consultants</span><span>Restaurants</span><span>Wholesale and distribution</span><span>Startups and SaaS</span></div>
 </div></section>
 
 <section id="why"><div class="wrap">
